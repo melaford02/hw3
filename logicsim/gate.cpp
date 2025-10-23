@@ -1,9 +1,13 @@
+//pasted from vscode to run tests
+
 #include <vector>
 #include <random>
 #include <iostream>
 
 #include "gate.h"
 #include "wire.h"
+
+using namespace std;
 
 Gate::Gate(int num_inputs, Wire* output) 
 	: m_output(output), m_inputs(num_inputs), m_delay(0), m_current_state('X')
@@ -87,4 +91,50 @@ Event* Or2Gate::update(uint64_t current_time)
          
 	}
   return e;
+}
+
+//edited below
+
+NotGate::NotGate(Wire* inputWire, Wire* outputWire) 
+  : Gate(1, outputWire)
+{
+    m_output = outputWire;
+    m_inputs.resize(1);
+
+    wireInput(0, inputWire);
+
+    m_delay = 0;
+    m_current_state = 'X';
+}
+
+
+
+Event* NotGate::update(uint64_t current_time)
+{
+   char in = m_inputs[0]->getState();
+   char state;
+
+if (in == 'X') {
+        state = 'X';   
+    }
+    else if (in == '0') {
+        state = '1';   
+    }
+    else {
+        state = '0';   
+    }
+
+	Event* e = nullptr;
+
+	if (state != m_current_state) {
+        m_current_state = state;                      
+        uint64_t next = current_time + m_delay;      
+        e = new Event{next, m_output, state};  
+		
+		//cout << "not gate change to " << state << " at time " << next << endl;
+    }
+
+
+
+	return e;
 }

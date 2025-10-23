@@ -1,3 +1,5 @@
+//pasted from vscode to run tests
+
 #include <vector>
 #include <random>
 #include <iostream>
@@ -10,6 +12,7 @@
 #include "gate.h"
 #include "circuit.h"
 #include "event.h"
+
 
 Circuit::Circuit() : m_current_time(0)
 {
@@ -30,7 +33,7 @@ Circuit::~Circuit()
 
 void Circuit::test()
 {
-    m_wires.push_back(new Wire(0, "input A"));
+  m_wires.push_back(new Wire(0, "input A"));
 	m_wires.push_back(new Wire(1, "input B"));
 	m_wires.push_back(new Wire(2, "output"));
     
@@ -109,6 +112,23 @@ bool Circuit::parse(const char* fname)
                     getline(ss, s_output, ',');
                     m_gates.push_back(new Or2Gate(m_wires[stoi(s_in1)], m_wires[stoi(s_in2)], m_wires[stoi(s_output)]));
                 }
+                if (s_type == "NOT")
+                {
+                    std::string inWire;
+                    getline(ss, inWire, ',');
+
+                    std::string outWire;
+                    getline(ss, outWire, ',');
+
+                    int inputIdx = inWire[0] - '0';
+                    int outputIdx = outWire[0] - '0';
+
+                    //create notgate and add to list
+                    NotGate* newNot = new NotGate(m_wires[inputIdx], m_wires[outputIdx]);
+                    m_gates.push_back(newNot);
+
+                }
+
                 //Add code here to support the NOT gate type
             }
         }

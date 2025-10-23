@@ -1,3 +1,5 @@
+//pasted from vscode to run tests
+
 #ifndef LLREC_H
 #define LLREC_H
 #ifndef NULL
@@ -84,6 +86,21 @@ Node* llfilter(Node* head, Comp pred)
     // Provide your implementation below
     //*********************************************
 
+    if (head == nullptr) {
+        return nullptr;
+    }
+
+    Node* rest = llfilter(head->next, pred);
+
+    if (pred(head->val)) {
+        delete head;   
+        return rest;   
+    }
+
+    else {
+        head->next = rest;  
+        return head;
+    }
 
 }
 

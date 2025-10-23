@@ -1,3 +1,5 @@
+//pasted from vscode to run tests
+
 #include <iostream>
 #include <fstream>
 #include <functional>
@@ -67,6 +69,15 @@ void dealloc(Node* head)
 //   function object struct declarations
 // -----------------------------------------------
 
+struct IsOdd {
+    bool operator()(int num) {
+        if (num % 2 != 0) {
+            return true;  
+        } else {
+            return false; 
+        }
+    }
+};
 
 
 
@@ -87,8 +98,27 @@ int main(int argc, char* argv[])
 
     // Test out your linked list code
 
+    Node* smaller = nullptr;
+    Node* larger = nullptr;
+    int pivot = 5;
+
+    cout << "pivot: " << pivot << "..." << endl;
+    llpivot(head, smaller, larger, pivot);
+
+    cout << "Small list: ";
+    print(smaller);
+
+    cout << "Larger list: ";
+    print(larger);
+
+    cout << "Filter odds" << endl;
+    Node* filtered = llfilter(smaller, IsOdd());
+    cout << "Filtered: ";
+    print(filtered);
 
 
+    dealloc(filtered);
+    dealloc(larger);
     
     return 0;
 

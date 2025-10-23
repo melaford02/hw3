@@ -1,3 +1,5 @@
+//pasted from vscode to run tests
+
 #ifndef GATE_H
 #define GATE_H
 #include <vector>
@@ -34,5 +36,15 @@ class Or2Gate : public Gate
       Or2Gate(Wire*, Wire*, Wire*);
       Event* update(uint64_t);
 };
+
+//add notgate
+class NotGate : public Gate
+{
+public:
+    NotGate(Wire* inputWire, Wire* outputWire);
+
+    Event* update(uint64_t current_time);
+};
+
 
 #endif
